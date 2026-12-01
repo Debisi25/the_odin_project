@@ -4,9 +4,57 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Library</title>
+    <style>
+      form {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+      }
+      table {
+        width: 100%;
+      }
+      tr {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .tableDiv {
+        width: 100%;
+        border: 2px solid salmon;
+      }
+    </style>
   </head>
   <body>
-    <button onclick="displayBooks()">displayBooks</button>
+    <dialog id="addBook_dialog">
+      <form action="" id="addBook-form">
+        <label for="Title"
+          >Title
+          <input type="text" aria-label="title" id="Title" />
+        </label>
+        <label for="Author"
+          >Author
+          <input type="text" aria-label="Author" id="Author" />
+        </label>
+        <input
+          type="number"
+          name="noOfPages"
+          id="noOfPages"
+          placeholder="Number of pages"
+        />
+        <label for="read">
+          Status: read <input type="checkbox" name="read" id="read" checked />
+        </label>
+        <button type="submit">Add book</button>
+        <button type="button" command="close" commandfor="addBook_dialog">
+          Cancel
+        </button>
+      </form>
+    </dialog>
+
+    <button id="display-btn">displayBooks</button>
+    <button id="addBook-btn" command="show-modal" commandfor="addBook_dialog">
+      addBook
+    </button>
     <div class="tableDiv"></div>
     <script src="./Library.js"></script>
   </body>

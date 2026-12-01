@@ -1,69 +1,82 @@
 const bookLibrary = [];
 
-function Book(name, author, title, noOfPages, isRead) {
-  const id = crypto.randomUUID();
-  this.name = name;
+function Book(author, title, noOfPages, isRead) {
+  this.id = crypto.randomUUID();
   this.author = author;
   this.title = title;
   this.noOfPages = noOfPages;
   this.isRead = isRead;
-  this.Id = id;
-
-  this.book = {
-    Name: name,
-    Id: id,
-    Author: author,
-    Title: title,
-    noOfPages: noOfPages,
-    isRead: isRead,
-  };
 }
+
 Book.prototype.addBook = function () {
   bookLibrary.push(this);
 };
 
-//creates a book row
-function createBook(book) {
-  // table cells row
-  const bookRow = document.createElement("tr");
-  // table cells
-  //Bookding table cells to the row
-  Object.values(book.book).forEach((bookValue) => {
-    const bookColumn = document.createElement("td");
-    bookColumn.textContent = bookValue;
-    bookRow.appendChild(bookColumn);
-  });
-  return bookRow;
-  //   book.appendChild(bookColumn);
+function createBook() {
+  const author = document.querySelector("#Author").value;
+  const title = document.querySelector("#Title").value;
+  const noOfPages = Number(document.querySelector("#noOfPages").value);
+  const isRead = document.querySelector("#read").checked;
+
+  const book = new Book(author, title, noOfPages, isRead);
+  book.addBook();
+  return book;
 }
 
-// append books to the window
+function createBookRow(book) {
+  const row = document.createElement("tr");
+  const values = [
+    book.id.slice(0, 4),
+    book.author,
+    book.title,
+    book.noOfPages,
+    book.isRead ? "Yes" : "No",
+  ];
+
+  values.forEach((value) => {
+    const cell = document.createElement("td");
+    cell.textContent = value;
+    row.appendChild(cell);
+  });
+  return row;
+}
+
 function displayBooks() {
-  //table
   const tableDiv = document.querySelector(".tableDiv");
-  tableDiv.innerHTML = "";
-  const thr = document.createElement("tr");
+  const displayBtn = document.querySelector("#display-btn");
 
-  // table heads
-  ["Name", "Id", "Author", "Title", "noOfPages", "Read"].forEach((th) => {
-    const head = document.createElement("th");
-    head.textContent = th;
-    thr.appendChild(head);
+  if (tableDiv.innerHTML !== "") {
+    tableDiv.innerHTML = "";
+    displayBtn.textContent = "Show books";
+    return;
+  }
+
+  const table = document.createElement("table");
+  const headRow = document.createElement("tr");
+  ["Id", "Author", "Title", "Pages", "Read"].forEach((text) => {
+    const th = document.createElement("th");
+    th.textContent = text;
+    headRow.appendChild(th);
   });
-  //table heads row
-  const bookTable = document.createElement("table");
-  bookTable.appendChild(thr);
-  bookLibrary.forEach((book) => bookTable.appendChild(createBook(book)));
+  table.appendChild(headRow);
 
-  tableDiv.appendChild(bookTable);
+  bookLibrary.forEach((book) => table.appendChild(createBookRow(book)));
+  tableDiv.appendChild(table);
+  displayBtn.textContent = "Hide books";
 }
 
-const book1 = new Book("scholar", "me", "chronicles", 32, false);
+// wiring (browser only)
+document.querySelector("#addBook-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  createBook();
+  event.target.reset();
+  displayBooks();
+  document.querySelector("#addBook_dialog").close();
+});
+
+document.querySelector("#display-btn").addEventListener("click", displayBooks);
+
+const book1 = new Book("Author 1", "Title 1", 100, true);
+const book2 = new Book("Author 2", "Title 2", 200, false);
 book1.addBook();
-
-// const object = {
-//   class: "shit",
-//   gender: male,
-// };
-
-// log;
+book2.addBook();
